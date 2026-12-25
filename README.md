@@ -1,9 +1,5 @@
 # ☕ Brew Battle — Coffee Rating Application
 
-\<p align="center">   \<strong>Six coffees. One crown. Vote for your favourite brew!\</strong> \</p>
-
----
-
 ## 🌟 About the Project
 
 Brew Battle is an interactive full-stack coffee voting application where users can vote for their favourite coffee and see the updated vote count.
