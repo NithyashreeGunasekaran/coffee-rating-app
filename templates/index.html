@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>BrewBattle | The Ultimate Coffee Showdown</title>
+
+    <style>
+
+        :root {
+            --bg: #170f0d;
+            --surface: #241713;
+            --card: #2a1b16;
+            --card-light: #35221a;
+            --orange: #f29a58;
+            --orange-light: #ffbd82;
+            --cream: #fff1dc;
+            --muted: #ae9181;
+            --border: #4b3025;
+            --green: #a8d38d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background:
+                radial-gradient(
+                    circle at 85% 10%,
+                    #392016 0%,
+                    transparent 35%
+                ),
+                var(--bg);
+
+            color: var(--cream);
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: min(1180px, 92%);
+            margin: auto;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--orange);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-link {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .nav-link:hover {
+            color: var(--orange);
+        }
+
+        .live-badge {
+            padding: 9px 15px;
+            border: 1px solid #52613d;
+            border-radius: 50px;
+            color: var(--green);
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+        }
+
+        .live-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            margin-right: 5px;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 #a8d38d88;
+            }
+
+            70% {
+                box-shadow: 0 0 0 7px transparent;
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 transparent;
+            }
+        }
+
+        /* HERO */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            align-items: center;
+            min-height: 540px;
+            gap: 35px;
+            padding: 55px 0;
+        }
+
+        .eyebrow {
+            color: var(--orange);
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(90px, 12vw, 155px);
+            line-height: 0.82;
+            letter-spacing: -10px;
+            margin: 30px 0;
+            font-weight: 900;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: var(--orange);
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-weight: 400;
+            letter-spacing: -9px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 420px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 30px;
+            background: var(--orange);
+            color: #25140d;
+            padding: 17px 25px;
+            border-radius: 50px;
+            margin-top: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: var(--orange-light);
+            transform: translateY(-4px);
+        }
+
+        /* HERO ART */
+
+        .hero-art {
+            position: relative;
+            height: 440px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background:
+                radial-gradient(
+                    circle,
+                    #795039 0%,
+                    #45291e 38%,
+                    #211410 67%,
+                    transparent 70%
+                );
+        }
+
+        .hero-art::before,
+        .hero-art::after {
+            content: "";
+            position: absolute;
+            border: 1px solid #e4a06c33;
+            border-radius: 50%;
+        }
+
+        .hero-art::before {
+            width: 85%;
+            height: 85%;
+        }
+
+        .hero-art::after {
+            width: 65%;
+            height: 65%;
+        }
+
+        .hero-coffee {
+            font-size: 190px;
+            z-index: 2;
+            filter: drop-shadow(0 20px 25px #0009);
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0) rotate(-8deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(-8deg);
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            color: var(--orange-light);
+            font-size: 30px;
+            z-index: 3;
+        }
+
+        .sparkle.one {
+            top: 18%;
+            right: 18%;
+        }
+
+        .sparkle.two {
+            bottom: 22%;
+            left: 15%;
+        }
+
+        .sparkle.three {
+            top: 28%;
+            left: 17%;
+            font-size: 15px;
+        }
+
+        .art-caption {
+            position: absolute;
+            bottom: 12%;
+            right: 10%;
+            color: var(--cream);
+            font-size: 10px;
+            letter-spacing: 3px;
+            z-index: 3;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 70px;
+        }
+
+        .stat-card {
+            background: #241713bb;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .stat-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 15px;
+            background: #41291e;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+        }
+
+        .stat-info small {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .stat-info strong {
+            font-size: 29px;
+            color: var(--cream);
+            word-break: break-word;
+        }
+
+        #leadingCoffee {
+            color: var(--orange);
+            font-size: 23px;
+        }
+
+        /* LINEUP */
+
+        .lineup {
+            padding-bottom: 80px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(35px, 5vw, 58px);
+            letter-spacing: -3px;
+            margin-top: 10px;
+        }
+
+        .section-heading h2 span {
+            color: var(--orange);
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .ranked-label {
+            color: var(--green);
+            font-size: 10px;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+
+        /* COFFEE CARDS */
+
+        .coffee-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .coffee-card {
+            position: relative;
+            overflow: hidden;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 15px;
+            transition: 0.35s;
+            animation: appear 0.45s ease both;
+        }
+
+        .coffee-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--orange);
+            box-shadow: 0 15px 35px #0005;
+        }
+
+        .coffee-card.winner {
+            border-color: var(--orange);
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .coffee-image {
+            height: 190px;
+            border-radius: 17px;
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(
+                    circle at center,
+                    #78503a,
+                    #3c271d 55%,
+                    #241713 100%
+                );
+        }
+
+        .coffee-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .coffee-card:hover img {
+            transform: scale(1.09);
+        }
+
+        .coffee-image .fallback {
+            position: absolute;
+            font-size: 75px;
+            z-index: 0;
+        }
+
+        .coffee-image img {
+            position: absolute;
+            z-index: 1;
+        }
+
+        .coffee-image img:not([src]),
+        .coffee-image img[src=""] {
+            display: none;
+        }
+
+        .rank {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 3;
+            background: #180f0ddd;
+            color: var(--cream);
+            padding: 8px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .winner-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 3;
+            background: var(--orange);
+            color: #26150e;
+            padding: 8px 12px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .coffee-content {
+            padding: 19px 6px 6px;
+        }
+
+        .coffee-category {
+            color: var(--orange);
+            font-size: 9px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .coffee-content h3 {
+            font-size: 25px;
+            letter-spacing: -0.7px;
+            margin: 8px 0;
+        }
+
+        .coffee-description {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+            min-height: 40px;
+        }
+
+        .vote-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        .vote-number {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .vote-number small {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: normal;
+        }
+
+        .vote-percent {
+            color: var(--orange);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .progress {
+            height: 5px;
+            background: #4b3329;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                #b85f36,
+                #ffb36d
+            );
+            border-radius: 20px;
+            transition: width 0.6s;
+        }
+
+        .vote-button {
+            width: 100%;
+            border: 1px solid var(--orange);
+            background: transparent;
+            color: var(--orange);
+            padding: 13px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.25s;
+        }
+
+        .vote-button:hover {
+            background: var(--orange);
+            color: #26150e;
+        }
+
+        .vote-button:active {
+            transform: scale(0.96);
+        }
+
+        .vote-button:disabled {
+            opacity: 0.5;
+            cursor: wait;
+        }
+
+        /* STATUS */
+
+        .status {
+            padding: 25px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .error {
+            border: 1px solid #9b5141;
+            background: #3b211b;
+            color: #ffc1a6;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .retry-button {
+            background: var(--orange);
+            color: #24140e;
+            border: 0;
+            padding: 12px 22px;
+            border-radius: 30px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 35px 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .footer-text {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .footer-right {
+            color: var(--orange);
+            font-size: 12px;
+        }
+
+        /* TOAST */
+
+        .toast {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            background: var(--orange);
+            color: #27160e;
+            padding: 16px 23px;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 10px 30px #0008;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: 0.3s;
+            z-index: 100;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+
+            .coffee-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 100px;
+            }
+
+            .hero-art {
+                height: 330px;
+            }
+
+            .hero-coffee {
+                font-size: 140px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .nav-link {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                min-height: auto;
+                padding-top: 60px;
+            }
+
+            .hero h1 {
+                font-size: 100px;
+                letter-spacing: -7px;
+            }
+
+            .hero h1 span {
+                letter-spacing: -6px;
+            }
+
+            .hero-art {
+                height: 300px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                margin-top: 25px;
+            }
+
+            .stat-card {
+                padding: 17px;
+            }
+
+            .coffee-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- NAVIGATION -->
+
+        <nav class="navbar">
+
+            <a href="/" class="logo">
+                ☕ Brew<span>Battle.</span>
+            </a>
+
+            <div class="nav-right">
+
+                <a href="#lineup" class="nav-link">
+                    The Lineup
+                </a>
+
+                <span class="live-badge">
+                    <span class="live-dot"></span>
+                    LIVE VOTING
+                </span>
+
+            </div>
+
+        </nav>
+
+        <!-- HERO -->
+
+        <header class="hero">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    The ultimate coffee showdown
+                </div>
+
+                <h1>
+                    Brew
+                    <span>Battle.</span>
+                </h1>
+
+                <p>
+                    Six coffees. One crown.
+                    Vote for your favourite brew and watch
+                    it rise to the top.
+                </p>
+
+                <a href="#lineup" class="hero-btn">
+                    Explore the lineup
+                    <span>↘</span>
+                </a>
+
+            </div>
+
+            <div class="hero-art">
+
+                <span class="sparkle one">✦</span>
+                <span class="sparkle two">✧</span>
+                <span class="sparkle three">✦</span>
+
+                <div class="hero-coffee">
+                    ☕
+                </div>
+
+                <div class="art-caption">
+                    GOOD MOOD. GOOD BREW.
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- LIVE STATISTICS -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    📊
+                </div>
+
+                <div class="stat-info">
+                    <small>Total Votes</small>
+                    <strong id="totalVotes">0</strong>
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    ☕
+                </div>
+
+                <div class="stat-info">
+                    <small>Contenders</small>
+                    <strong id="totalCoffees">06</strong>
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    👑
+                </div>
+
+                <div class="stat-info">
+                    <small>Leading Coffee</small>
+                    <strong id="leadingCoffee">—</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- COFFEE LINEUP -->
+
+        <section class="lineup" id="lineup">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <div class="eyebrow">
+                        01 / The lineup
+                    </div>
+
+                    <h2>
+                        Choose your
+                        <span>favourite.</span>
+                    </h2>
+
+                </div>
+
+                <div class="ranked-label">
+                    ● RANKED BY VOTES
+                </div>
+
+            </div>
+
+            <div id="status" class="status">
+                Brewing your coffees...
+            </div>
+
+            <div id="coffeeGrid" class="coffee-grid">
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <div class="footer-inner">
+
+                <div>
+
+                    <div class="logo">
+                        ☕ Brew<span>Battle.</span>
+                    </div>
+
+                    <div class="footer-text">
+                        Made with love & a little caffeine.
+                    </div>
+
+                </div>
+
+                <div class="footer-right">
+                    Every click counts. ☕
+                </div>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+    <!-- VOTE NOTIFICATION -->
+
+    <div class="toast" id="toast">
+    </div>
+
+    <script>
+
+        const coffeeGrid =
+            document.getElementById("coffeeGrid");
+
+        const statusBox =
+            document.getElementById("status");
+
+        const coffeeDetails = {
+
+            "Cappuccino": {
+                category: "THE CLASSIC",
+                description:
+                    "Rich espresso with velvety steamed milk and a cloud of foam.",
+                image:
+                    "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80",
+                emoji: "☕"
+            },
+
+            "Espresso": {
+                category: "THE BOLD ONE",
+                description:
+                    "Small, intense and full of character. Pure coffee energy.",
+                image:
+                    "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=700&q=80",
+                emoji: "☕"
+            },
+
+            "Caramel Latte": {
+                category: "THE SWEETHEART",
+                description:
+                    "Smooth espresso, silky milk and delicious caramel sweetness.",
+                image:
+                    "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=700&q=80",
+                emoji: "🥤"
+            },
+
+            "Iced Mocha": {
+                category: "THE CHOCO CHILL",
+                description:
+                    "Chocolate and espresso served cold for the perfect refreshment.",
+                image:
+                    "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80",
+                emoji: "🧋"
+            },
+
+            "Cold Brew": {
+                category: "THE COOL ONE",
+                description:
+                    "Slow-brewed, naturally smooth and refreshingly strong.",
+                image:
+                    "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=80",
+                emoji: "🧊"
+            },
+
+            "Vanilla Latte": {
+                category: "THE SOFT SIDE",
+                description:
+                    "Creamy milk, espresso and a gentle touch of sweet vanilla.",
+                image:
+                    "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=700&q=80",
+                emoji: "☕"
+            }
+
+        };
+
+
+        /* LOAD COFFEES FROM FLASK */
+
+        async function loadCoffees() {
+
+            try {
+
+                const response = await fetch("/items");
+
+                if (!response.ok) {
+                    throw new Error("Server error");
+                }
+
+                const coffees = await response.json();
+
+                if (coffees.length === 0) {
+                    statusBox.innerHTML =
+                        "No coffees found.";
+                    return;
+                }
+
+                statusBox.style.display = "none";
+
+                updateStatistics(coffees);
+
+                displayCoffees(coffees);
+
+            } catch (error) {
+
+                console.error(error);
+
+                statusBox.style.display = "block";
+                statusBox.className = "status error";
+
+                statusBox.innerHTML = `
+                    <strong>
+                        Unable to load coffee data.
+                    </strong>
+
+                    <p style="margin-top:10px">
+                        Make sure Flask is running and
+                        open this website on port 5000.
+                    </p>
+
+                    <button
+                        class="retry-button"
+                        onclick="loadCoffees()"
+                    >
+                        Try Again
+                    </button>
+                `;
+
+            }
+        }
+
+
+        /* UPDATE TOP STATISTICS */
+
+        function updateStatistics(coffees) {
+
+            const total = coffees.reduce(
+                (sum, coffee) =>
+                    sum + coffee.votes,
+                0
+            );
+
+            document.getElementById(
+                "totalVotes"
+            ).textContent = total;
+
+            document.getElementById(
+                "totalCoffees"
+            ).textContent =
+                String(coffees.length).padStart(2, "0");
+
+            const leadingCoffee =
+                document.getElementById(
+                    "leadingCoffee"
+                );
+
+            if (total === 0) {
+
+                leadingCoffee.textContent = "—";
+
+            } else {
+
+                leadingCoffee.textContent =
+                    coffees[0].name;
+            }
+        }
+
+
+        /* CREATE ALL SIX COFFEE CARDS */
+
+        function displayCoffees(coffees) {
+
+            coffeeGrid.innerHTML = "";
+
+            const total = coffees.reduce(
+                (sum, coffee) =>
+                    sum + coffee.votes,
+                0
+            );
+
+            coffees.forEach((coffee, index) => {
+
+                const details =
+                    coffeeDetails[coffee.name] || {
+                        category: "SPECIAL BREW",
+                        description:
+                            "Vote for your favourite coffee.",
+                        image: "",
+                        emoji: "☕"
+                    };
+
+                const percentage =
+                    total > 0
+                        ? Math.round(
+                            (coffee.votes / total) * 100
+                        )
+                        : 0;
+
+                const isWinner =
+                    index === 0 &&
+                    coffee.votes > 0;
+
+                const card =
+                    document.createElement("article");
+
+                card.className =
+                    "coffee-card" +
+                    (isWinner ? " winner" : "");
+
+                card.style.animationDelay =
+                    `${index * 0.07}s`;
+
+                card.innerHTML = `
+
+                    <div class="coffee-image">
+
+                        <span class="fallback">
+                            ${details.emoji}
+                        </span>
+
+                        <img
+                            src="${details.image}"
+                            alt="${coffee.name}"
+                            onerror="this.style.display='none'"
+                        >
+
+                        <div class="rank">
+                            #${String(index + 1)
+                                .padStart(2, "0")}
+                        </div>
+
+                        ${
+                            isWinner
+                                ? `<div class="winner-tag">
+                                    👑 LEADING
+                                   </div>`
+                                : ""
+                        }
+
+                    </div>
+
+                    <div class="coffee-content">
+
+                        <div class="coffee-category">
+                            ${details.category}
+                        </div>
+
+                        <h3>
+                            ${coffee.name}
+                        </h3>
+
+                        <p class="coffee-description">
+                            ${details.description}
+                        </p>
+
+                        <div class="vote-info">
+
+                            <div class="vote-number">
+                                ${coffee.votes}
+                                <small>votes</small>
+                            </div>
+
+                            <div class="vote-percent">
+                                ${percentage}%
+                            </div>
+
+                        </div>
+
+                        <div class="progress">
+
+                            <div
+                                class="progress-fill"
+                                style="width:${percentage}%"
+                            >
+                            </div>
+
+                        </div>
+
+                        <button
+                            class="vote-button"
+                            onclick="voteCoffee(
+                                ${coffee.id},
+                                this
+                            )"
+                        >
+                            Vote Now ♡
+                        </button>
+
+                    </div>
+                `;
+
+                coffeeGrid.appendChild(card);
+
+            });
+        }
+
+
+        /* ADD A VOTE TO SQLITE DATABASE */
+
+        async function voteCoffee(id, button) {
+
+            const originalText = button.textContent;
+
+            button.disabled = true;
+            button.textContent = "Brewing...";
+
+            try {
+
+                const response = await fetch(
+                    `/items/${id}/vote`,
+                    {
+                        method: "POST"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Vote failed");
+                }
+
+                const result = await response.json();
+
+                showToast(
+                    `☕ Voted for ${result.item.name}!`
+                );
+
+                await loadCoffees();
+
+            } catch (error) {
+
+                console.error(error);
+
+                showToast(
+                    "Unable to vote. Please try again."
+                );
+
+                button.disabled = false;
+                button.textContent = originalText;
+            }
+        }
+
+
+        /* VOTE SUCCESS NOTIFICATION */
+
+        let toastTimer;
+
+        function showToast(message) {
+
+            const toast =
+                document.getElementById("toast");
+
+            toast.textContent = message;
+            toast.classList.add("show");
+
+            clearTimeout(toastTimer);
+
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2500);
+        }
+
+
+        /* START WEBSITE */
+
+        loadCoffees();
+
+        /* Refresh live results every 5 seconds */
+
+        setInterval(loadCoffees, 5000);
+
+    </script>
+
+</body>
+
+</html>
